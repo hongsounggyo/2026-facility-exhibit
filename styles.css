@@ -446,7 +446,7 @@ footer .wrap::before { content: ""; display: inline-block; width: 200px; height:
 
 /* 소개 영상 (12-01) */
 .intro-video { scroll-margin-top: 24px; }
-.video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--navy-deep); box-shadow: 0 14px 36px rgba(6, 24, 70, 0.18); }
-.video-frame video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--navy-deep); }
+.video-frame { position: relative; border-radius: 16px; background: var(--navy-deep); box-shadow: 0 14px 36px rgba(6, 24, 70, 0.18); }
+.video-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; background: var(--navy-deep); }
 .video-alt { margin-top: 10px; font-size: 14px; color: var(--muted, #5b6478); }
 .video-alt a { color: inherit; font-weight: 700; text-decoration: underline; }
