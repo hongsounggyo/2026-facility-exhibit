@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>시설물 유지관리 개선실적 자동화 프로그램 구축 · 2026년 미래시설 TF 성과 전시회</title>
+  <title>시설물 유지관리 개선실적 자동화 프로그램 구축 · 2026 미래시설 TF 성과전시회</title>
   <meta name="description" content="최소 입력과 현장 메모만으로 과거 실적 948건을 참고해 개선실적 보고서(한글 HWPX)를 자동 작성">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="2026년 미래시설 TF 성과 전시회">
-  <meta property="og:title" content="시설물 유지관리 개선실적 자동화 프로그램 구축 · 2026년 미래시설 TF 성과 전시회">
+  <meta property="og:site_name" content="2026 미래시설 TF 성과전시회">
+  <meta property="og:title" content="시설물 유지관리 개선실적 자동화 프로그램 구축 · 2026 미래시설 TF 성과전시회">
   <meta property="og:description" content="최소 입력과 현장 메모만으로 과거 실적 948건을 참고해 개선실적 보고서(한글 HWPX)를 자동 작성">
   <meta property="og:url" content="https://www.ksponco.net/maintenance-report.html">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261201">
 </head>
 <body>
   <header class="detail-header">
     <div class="wrap masthead">
-      <a href="index.html">2026년 미래시설 TF 성과 전시회</a>
+      <a href="index.html">2026 미래시설 TF 성과전시회</a>
       <a href="projects.html">← 성과 목록</a>
     </div>
   </header>
@@ -23,30 +23,80 @@
     <article id="maintenance-report" aria-labelledby="maintenance-report-title">
       <p class="label">업무 자동화</p>
       <h2 id="maintenance-report-title">시설물 유지관리 개선실적 자동화 프로그램 구축</h2>
-      <p class="meta-line"><span class="pc-chip">PC3</span><span>담당 · 권신혁 대리</span></p>
-      <p class="summary">시설물 유지관리 개선실적 1건을 최소한의 입력만으로 기존 양식과 같은 한글(HWPX) 문서로 만들어 주는 작성 도구를 구축했습니다. 설치·인터넷·서버 없이 HTML 파일 하나로 동작합니다.</p>
+      <p class="meta-line"><span class="pc-chip">PC2</span><span>담당 · 권신혁 대리</span></p>
+      <div class="ai-badges"><span class="ai-badge">AI로 개발 · Claude Code·Codex 등 AI 개발 도구 활용</span></div>
+      <p class="summary">2025년 「공사 행정관리 업무자동화」에서 만든 "최소 입력 → 자동 계산 → 문장 초안 → 한글 문서" 구조를 개선실적으로 넓혔습니다. 작업 정보 8개만 넣으면 기존 양식과 같은 개선실적(HWPX)이 원가계산서·절감액까지 채워져 나옵니다. 설치·인터넷·서버 없이 HTML 파일 하나로 동작합니다.</p>
+      <ul class="stat-row">
+        <li><strong>0원</strong><span>실제 보고서 10건을 다시 만들었을 때 금액 오차</span></li>
+        <li><strong>연 약 1만 칸</strong><span>손으로 계산하던 금액 칸 자동 계산 (1건당 20칸)</span></li>
+        <li><strong>948건</strong><span>과거 실적에서 비슷한 사례 바로 검색</span></li>
+        <li><strong>4,235만 원</strong><span>외주 대비 SW 개발비 환산</span></li>
+      </ul>
+
+      <h3 class="sub-title"><span class="part-no">1</span>왜 시작했나</h3>
+      <p class="summary">개선실적은 자체 작업으로 아낀 예산을 외주 금액과 비교해 1건씩 남기는 문서로, 부서마다 분기별로 냅니다. 같은 제목·금액·인원을 본문, 원가계산서 2장, 분기 요약표에 반복해 옮겨 적다 보니 2026년 2분기 파일에서만 제목·금액·문구 불일치가 6건 나왔고, 부서마다 원가 요율과 끝자리 처리가 달라 같은 작업도 금액이 달라졌습니다.</p>
+      <div class="screens single">
+        <figure>
+          <a href="maintenance-flow.png"><img src="maintenance-flow.png" alt="기존 수작업 5단계(한글 양식 복사, 엑셀 내역서, 원가계산서 2장, 사진 편집, 분기 요약표)와 개선 3단계(최소 정보 입력, 금액 자동 산출, HWPX 자동 생성)를 비교한 흐름도" loading="lazy"></a>
+          <figcaption>작성 절차 비교 — 기존 수작업 5단계가 입력 → 자동 산출 → 문서 생성 3단계로 줄었습니다.</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="sub-title"><span class="part-no">2</span>어떻게 쌓아 왔나</h3>
+      <ol class="timeline">
+        <li><strong>오래전부터</strong><span>분기별 개선실적 수기 작성, 2024~2026 수합분만 948건</span></li>
+        <li><strong>2024~2025</strong><span>부서별 수합 PDF 2,668쪽 — 사례를 찾으려면 직접 넘겨 봐야 함</span></li>
+        <li><strong>2025</strong><span>이지워크 「공사 행정관리 업무자동화」 — 집행계획서 작성 평균 2분</span></li>
+        <li class="hl"><strong>2026. 10. 4.~6.</strong><span>개선실적 작성도구 v1.0 배포, v1.1 보완</span></li>
+        <li><strong>다음</strong><span>공원시설팀·경정·경륜 배포, 2027 노임단가 갱신</span></li>
+      </ol>
+
+      <h3 class="sub-title part-ax"><span class="part-no">3</span>무엇을 만들었나</h3>
       <dl>
-        <div class="step">
-          <dt>분야별 기준 자동 적용</dt>
-          <dd>중앙공급실·공원시설팀·경정·경륜 등 19개 분야(부서) 중 하나를 고르면 원가 요율, 문구, 직종, 작업조가 함께 바뀝니다. 작업 시작일에 맞춰 상·하반기 공표 시중노임단가를 자동으로 골라 적용합니다.</dd>
-        </div>
-        <div class="step">
-          <dt>현장 메모로 사유 문장 초안</dt>
-          <dd>현장 메모만 적고 [초안 만들기]를 누르면 보고서 문체의 사유 문장 초안을 만들어 줍니다.</dd>
-        </div>
-        <div class="step">
-          <dt>과거 실적 948건·자재 523개 검색</dt>
-          <dd>작업명으로 과거 개선실적 948건에서 비슷한 작업 내용을 찾아 주고, 문장을 눌러 그대로 넣은 뒤 고쳐 쓸 수 있습니다. 자재도 과거 자료 523개에서 검색해 넣습니다.</dd>
-        </div>
-        <div class="step">
-          <dt>금액·문서 실시간 미리보기</dt>
-          <dd>투입 인원과 자재를 입력하면 금액이 실시간으로 계산되고, 사진을 넣어 완성될 문서를 미리 볼 수 있습니다.</dd>
-        </div>
-        <div class="step">
-          <dt>기존 양식 그대로 HWPX 생성</dt>
-          <dd>[HWPX 만들기]를 누르면 기존 개선실적 양식과 같은 한글 문서가 만들어집니다.</dd>
-        </div>
+        <div class="step"><dt>분야별 기준 자동 적용</dt><dd>중앙공급실·공원시설팀·경정·경륜의 19개 분야 중 하나를 고르면 원가 요율, 문구, 직종, 작업조가 함께 바뀝니다. 작업 시작일에 맞는 상·하반기 시중노임단가(132개 직종)를 자동으로 골라 씁니다.</dd></div>
+        <div class="step"><dt>현장 메모로 사유 문장 초안</dt><dd>현장 메모만 적고 [초안 만들기]를 누르면 보고서 문체의 사유 문장 초안을 만들어 줍니다.</dd></div>
+        <div class="step"><dt>과거 실적 948건·자재 523개 검색</dt><dd>작업명으로 과거 개선실적에서 비슷한 작업 내용을 찾아 주고, 문장을 눌러 그대로 넣은 뒤 고쳐 쓸 수 있습니다. 자재도 다른 부서 자료 523개에서 찾아 넣습니다.</dd></div>
+        <div class="step"><dt>금액·문서 실시간 미리보기</dt><dd>투입 인원과 자재를 넣으면 외주·자체 원가계산서와 예산절감액이 바로 계산되고, 사진 4장을 넣어 완성될 문서를 미리 봅니다.</dd></div>
+        <div class="step"><dt>기존 양식 그대로 HWPX 생성</dt><dd>[HWPX 만들기]를 누르면 본문·원가계산서 2장으로 된 3쪽 문서가 만들어지고, 분기 요약표에 붙일 1행도 함께 복사됩니다.</dd></div>
       </dl>
+      <div class="screens single">
+        <figure>
+          <a href="maintenance-arch.png"><img src="maintenance-arch.png" alt="사용자 입력, 작성도구의 기준정보·금액 산출·서술 초안·문서 배치, HWPX 출력으로 이어지는 프로그램 구성도" loading="lazy"></a>
+          <figcaption>프로그램 구성 — 입력 → 작성도구(기준정보·금액 산출·서술 초안·문서 배치) → HWPX 3쪽</figcaption>
+        </figure>
+      </div>
+      <div class="screens">
+        <figure>
+          <a href="maintenance-search.jpg"><img src="maintenance-search.jpg" alt="작업명으로 과거 실적 948건 가운데 비슷한 사례를 찾아 문장을 넣을 수 있는 검색 화면" loading="lazy"></a>
+          <figcaption>유사 실적 검색 — 같은 분야를 먼저 보여 주고, 문장을 눌러 그대로 넣습니다.</figcaption>
+        </figure>
+        <figure>
+          <a href="maintenance-preview.jpg"><img src="maintenance-preview.jpg" alt="외주·자체 공사비와 예산절감액이 계산된 금액 미리보기와 문서 1쪽 미리보기 화면" loading="lazy"></a>
+          <figcaption>금액·문서 미리보기 — 입력하는 즉시 절감액과 완성 문서가 보입니다.</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="sub-title"><span class="part-no">4</span>무엇이 달라졌나</h3>
+      <div class="compare" role="table" aria-label="기존과 개선 비교">
+        <div class="h" role="columnheader">구분</div><div class="h" role="columnheader">기존</div><div class="h after" role="columnheader">개선</div>
+        <div class="k" role="rowheader">입력</div><div>같은 값을 본문·원가계산서 2장·요약표에 반복 입력</div><div>8개 항목 1회 입력, 모든 위치에 자동 반영</div>
+        <div class="k" role="rowheader">금액 계산</div><div>엑셀 내역서로 계산 후 원가계산서에 옮겨 적기</div><div>1건당 금액 20칸 자동 계산(2025년 526건 기준 연 약 1만 520칸)</div>
+        <div class="k" role="rowheader">정확도</div><div>2026년 2분기 파일 불일치 6건</div><div>재현 시험 금액 불일치 0건</div>
+        <div class="k" role="rowheader">산출 기준</div><div>부서마다 요율·끝자리 처리 상이</div><div>19개 분야 기준 내장, 적용일별 이력 관리</div>
+        <div class="k" role="rowheader">사례 참고</div><div>수합 PDF 2,668쪽 직접 검색</div><div>948건 키워드 검색(같은 분야 우선)</div>
+      </div>
+
+      <h3 class="sub-title"><span class="part-no">5</span>다음 단계</h3>
+      <ol class="next-list">
+        <li>공원시설팀·경정·경륜 담당자에게 배포본(도구·안내서·예시) 공유와 사용 설명</li>
+        <li>전기·방재 외 분야의 2026년 요율 확인 후 반영, 경륜 고유 양식 반영</li>
+        <li>2027. 1. 1. 적용 시중노임단가가 공표되면 도구에서 바로 갱신</li>
+      </ol>
+      <div class="related">
+        <a href="duty-roster.html">같은 PC · 전기 당직표 자동 편성</a>
+          <a href="solar.html"><span class="nav-pc">PC3</span> 태양광 인버터 모니터링</a>
+        <a href="journey.html">행정 자동화가 개선실적으로 넓어진 과정</a>
+      </div>
 
       <nav class="bottom-nav" aria-label="다른 성과 보기">
         <div class="bottom-nav-head">
@@ -56,22 +106,21 @@
         <div class="bottom-nav-list">
           <a href="fire-monitoring.html"><span class="nav-pc">PC1</span> 화재 원격감시</a>
           <a href="network.html"><span class="nav-pc">PC1</span> 광통신망 통합관리(NMS)</a>
-          <a href="solar.html"><span class="nav-pc">PC2</span> 태양광 인버터 모니터링</a>
-          <a href="maintenance-report.html" aria-current="page"><span class="nav-pc">PC3</span> 개선실적 자동화</a>
-          <a href="duty-roster.html"><span class="nav-pc">PC3</span> 전기 당직표 자동 편성</a>
-          <a href="automation.html"><span class="nav-pc">PC4</span> 급탕·난방 자동제어</a>
-          <a href="automation-chatbot.html"><span class="nav-pc">PC4</span> 자동제어 운영 도우미 챗봇</a>
-          <a href="streetlight.html"><span class="nav-pc">PC5</span> 가로등 원격 감시</a>
-          <a href="electrical.html"><span class="nav-pc">PC6</span> 옥내외 전기시설 감시</a>
-          <a href="access.html"><span class="nav-pc">PC6</span> 중앙공급실 경비 감시</a>
-          <a href="torch.html"><span class="nav-pc">PC6</span> 평화의 광장 감시</a>
-          <a href="robot.html"><span class="nav-pc">PC7</span> 로봇 점검 대시보드</a>
-          <a href="inspection-server.html"><span class="nav-pc">PC7</span> 시설물 점검 대시보드</a>
+          <a href="maintenance-report.html" aria-current="page"><span class="nav-pc">PC2</span> 개선실적 자동화</a>
+          <a href="duty-roster.html"><span class="nav-pc">PC2</span> 전기 당직표 자동 편성</a>
+          <a href="automation.html"><span class="nav-pc">PC3</span> 급탕·난방 자동제어</a>
+          <a href="automation-chatbot.html"><span class="nav-pc">PC3</span> 자동제어 운영 도우미 챗봇</a>
+          <a href="streetlight.html"><span class="nav-pc">PC4</span> 가로등 원격 감시</a>
+          <a href="electrical.html"><span class="nav-pc">PC5</span> 옥내외 전기시설 감시</a>
+          <a href="access.html"><span class="nav-pc">PC5</span> 중앙공급실 경비 감시</a>
+          <a href="torch.html"><span class="nav-pc">PC5</span> 평화의 광장 감시</a>
+          <a href="robot.html"><span class="nav-pc">PC6</span> 로봇 점검 대시보드</a>
+          <a href="inspection-server.html"><span class="nav-pc">PC6</span> 시설물 점검 대시보드</a>
         </div>
       </nav>
     </article>
   </main>
-  <footer><div class="wrap">2026년 미래시설 TF 성과 전시회</div></footer>
-  <script src="site.js" defer></script>
+  <footer><div class="wrap"><span>2026 미래시설 TF 성과전시회 · 주관 안전경영실 공원시설팀</span></div></footer>
+  <script src="site.js?v=20261201" defer></script>
 </body>
 </html>

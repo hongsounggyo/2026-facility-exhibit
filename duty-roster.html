@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>시설 전기 당직표 자동 편성 프로그램 구축 · 2026년 미래시설 TF 성과 전시회</title>
+  <title>시설 전기 당직표 자동 편성 프로그램 구축 · 2026 미래시설 TF 성과전시회</title>
   <meta name="description" content="근무 요청 문구 자동 해석, 규칙·형평 기반 최적 편성과 규칙 검증 리포트로 월 전기 당직표 자동 작성">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="2026년 미래시설 TF 성과 전시회">
-  <meta property="og:title" content="시설 전기 당직표 자동 편성 프로그램 구축 · 2026년 미래시설 TF 성과 전시회">
+  <meta property="og:site_name" content="2026 미래시설 TF 성과전시회">
+  <meta property="og:title" content="시설 전기 당직표 자동 편성 프로그램 구축 · 2026 미래시설 TF 성과전시회">
   <meta property="og:description" content="근무 요청 문구 자동 해석, 규칙·형평 기반 최적 편성과 규칙 검증 리포트로 월 전기 당직표 자동 작성">
   <meta property="og:url" content="https://www.ksponco.net/duty-roster.html">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261201">
 </head>
 <body>
   <header class="detail-header">
     <div class="wrap masthead">
-      <a href="index.html">2026년 미래시설 TF 성과 전시회</a>
+      <a href="index.html">2026 미래시설 TF 성과전시회</a>
       <a href="projects.html">← 성과 목록</a>
     </div>
   </header>
@@ -23,34 +23,76 @@
     <article id="duty-roster" aria-labelledby="duty-roster-title">
       <p class="label">업무 자동화</p>
       <h2 id="duty-roster-title">시설 전기 당직표 자동 편성 프로그램 구축</h2>
-      <p class="meta-line"><span class="pc-chip">PC3</span><span>담당 · 권신혁 대리</span></p>
-      <p class="summary">중앙공급실 전기 당직의 월 당직표를 근무 규칙과 형평에 맞춰 자동으로 편성하는 프로그램을 구축했습니다. 서버판과 함께, 설치 없이 HTML 파일 하나로 동작하는 인트라넷판을 운영합니다.</p>
+      <p class="meta-line"><span class="pc-chip">PC2</span><span>담당 · 권신혁 대리</span></p>
+      <div class="ai-badges"><span class="ai-badge">AI로 개발 · Claude Code·Codex 등 AI 개발 도구 활용</span></div>
+      <p class="summary">매월 하루 2칸씩 약 60칸을 인원 등급·근무지·근무 신청·설비 당직표를 함께 따져 손으로 짜던 시설 전기 당직표를 자동으로 편성합니다. 1월부터 10월까지 네 단계(V1~V4)로 고도화했고, 지금은 인트라넷 PC에서 HTML 파일 하나로 바로 씁니다.</p>
+      <ul class="stat-row">
+        <li><strong>25초</strong><span>10월 당직표 자동 생성 (기존 수동 수정 5시간)</span></li>
+        <li><strong>0건</strong><span>치명·주의 규칙 위반 (기존 최종본 5건)</span></li>
+        <li><strong>33개</strong><span>벌점 규칙 + 반드시 지킬 조건 3개 동시 최적화</span></li>
+        <li><strong>5,741만 원</strong><span>외주 대비 SW 개발비 환산</span></li>
+      </ul>
+
+      <h3 class="sub-title"><span class="part-no">1</span>왜 시작했나</h3>
+      <p class="summary">단톡방에 자유롭게 적힌 근무 요청을 사람이 읽어 정리하고, 연속 근무 간격·같은 근무지·등급 짝 같은 규칙 20여 개를 손으로 대조했습니다. 10월표는 자동 초안 뒤에도 31일 중 27일을 고쳐 60건을 수정하는 데 5시간이 걸렸고, 휴일·보상 근무 쏠림에 대한 형평 문제 제기가 반복됐습니다.</p>
+      <div class="screens single">
+        <figure>
+          <a href="duty-flow.png"><img src="duty-flow.png" alt="기존 수작업 5단계(요청 수합, 설비표 대조, 엑셀 편성, 검토·수정, 보상·형평)와 개선 3단계(신청·설비표 입력, 월 전체 자동 편성, 검토·확정)를 비교한 흐름도" loading="lazy"></a>
+          <figcaption>편성 절차 비교 — 사람이 동시에 판단하던 규칙을 프로그램이 한 번에 계산합니다.</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="sub-title"><span class="part-no">2</span>어떻게 쌓아 왔나</h3>
+      <ol class="timeline">
+        <li><strong>1~2월 · V1</strong><span>규칙대로 하루씩 채우는 방식(탐욕식)</span></li>
+        <li><strong>5월 · V2</strong><span>월 목표·정책 반영</span></li>
+        <li><strong>6월 · V3</strong><span>새 등급 체계(책임자·겸직·당직자)</span></li>
+        <li class="hl"><strong>9~10월 · V4</strong><span>한 달 전체를 동시에 최적화(OR-Tools)</span></li>
+        <li><strong>10. 24.</strong><span>인트라넷판 배포 — 설치·서버 없이 HTML 1개</span></li>
+        <li><strong>다음</strong><span>휴대폰 근무 신청, 설치 없는 실행파일</span></li>
+      </ol>
+
+      <h3 class="sub-title part-ax"><span class="part-no">3</span>무엇을 만들었나</h3>
       <dl>
-        <div class="step">
-          <dt>근무 요청 문구 자동 해석</dt>
-          <dd>카카오톡·메일로 받은 요청 문구를 그대로 붙여넣으면 제외일, 선호일, 매주 특정 요일, ‘中 1일’ 같은 택일 조건까지 날짜와 조건으로 자동 해석합니다.</dd>
-        </div>
-        <div class="step">
-          <dt>규칙·형평 기반 자동 편성</dt>
-          <dd>책임자·겸직·당직자 그룹별로 연속 근무 간격, 휴일 편중, 요청 반영, 보상 균형 등을 점수로 계산하고, PC의 여러 코어로 동시에 계산해 벌점이 가장 낮은 편성을 고릅니다.</dd>
-        </div>
-        <div class="step">
-          <dt>규칙 검증 리포트</dt>
-          <dd>완성된 당직표가 규칙을 지키는지 바로 검증합니다. 위반 칸은 표에 색으로 표시되고 사유를 확인할 수 있습니다.</dd>
-        </div>
-        <div class="step">
-          <dt>교체 후보 추천과 재최적화</dt>
-          <dd>칸을 누르면 바꿀 사람을 점수 변화 순으로 추천합니다. 직접 바꾼 칸은 고정되고, [재최적화]는 고정한 칸을 그대로 둔 채 꼭 필요한 칸만 다시 맞춥니다.</dd>
-        </div>
-        <div class="step">
-          <dt>연간 형평 관리</dt>
-          <dd>연간 누적 근무를 당직 대상 기간에 비례한 기대값과 비교해 형평을 확인하고, 중간 발령·복귀 기간은 기대값에서 제외합니다. 명절 근무 이력도 함께 관리합니다.</dd>
-        </div>
-        <div class="step">
-          <dt>서버판·인트라넷판 결과 일치</dt>
-          <dd>인트라넷판은 서버판과 동작 56가지를 대조해 결과가 일치하는 것을 확인했습니다.</dd>
-        </div>
+        <div class="step"><dt>근무 요청 문구 자동 해석</dt><dd>카카오톡·메일로 받은 요청 문구를 그대로 붙여넣으면 제외일, 선호일, 매주 특정 요일, ‘中 1일’ 같은 택일 조건까지 날짜와 조건으로 풀어냅니다. 해석이 안 되는 문구와 미제출자는 따로 표시합니다.</dd></div>
+        <div class="step"><dt>한 달 전체 동시 최적화</dt><dd>반드시 지킬 조건 3개와 벌점 규칙 33개(연속 근무 간격, 휴일 편중, 요청 반영, 보상 균형 등)를 한꺼번에 계산해 벌점이 가장 낮은 편성을 고릅니다. 최적화 엔진 <strong>OR-Tools</strong><span class="term">(여러 조건을 동시에 만족하는 답을 찾는 수학 계산 도구)</span>를 씁니다.</dd></div>
+        <div class="step"><dt>규칙 검증 리포트</dt><dd>완성된 당직표가 규칙을 지키는지 바로 검증해, 위반 칸은 표에 색으로 표시하고 사유를 보여 줍니다.</dd></div>
+        <div class="step"><dt>교체 후보 추천과 재최적화</dt><dd>칸을 누르면 바꿀 사람을 점수 변화 순으로 추천합니다. 직접 바꾼 칸은 고정되고, [재최적화]는 고정한 칸을 그대로 둔 채 꼭 필요한 칸만 다시 맞춥니다.</dd></div>
+        <div class="step"><dt>연간 형평 관리</dt><dd>9개 지표로 연간 누적 근무와 명절 근무 이력을 보여 주고, 중간 발령·복귀 기간은 기대값에서 뺍니다. 인트라넷판은 서버판과 동작 56가지를 대조해 결과가 같음을 확인했습니다.</dd></div>
       </dl>
+      <div class="screens single">
+        <figure>
+          <a href="duty-arch.png"><img src="duty-arch.png" alt="사용자 입력, 당직 편성 프로그램 V4의 기준정보·자동 편성·검토 수정·형평 관리, 월 당직표 출력으로 이어지는 구성도" loading="lazy"></a>
+          <figcaption>프로그램 구성 — 입력 → 편성 프로그램 V4(서버판·인트라넷판) → 월 당직표·검증 리포트·형평 현황</figcaption>
+        </figure>
+      </div>
+      <div class="screens single">
+        <figure>
+          <a href="duty-calendar.jpg"><img src="duty-calendar.jpg" alt="2026년 11월 당직표 화면. 날짜별 책임자·당직자 칸이 있고 이름은 흐리게 가려져 있으며, 아래에 치명 0·주의 0으로 생성되었다는 알림이 보임" loading="lazy"></a>
+          <figcaption>인트라넷판 당직표 화면 — 11월표를 9.2초 만에 치명·주의 위반 0건으로 생성(근무자 이름은 가림).</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="sub-title"><span class="part-no">4</span>무엇이 달라졌나</h3>
+      <div class="compare" role="table" aria-label="기존과 개선 비교">
+        <div class="h" role="columnheader">구분</div><div class="h" role="columnheader">기존</div><div class="h after" role="columnheader">개선</div>
+        <div class="k" role="rowheader">편성 시간</div><div>자동 초안 후 수동 수정 5시간·60건</div><div>자동 생성 25초, 수정은 칸 단위 후보 선택</div>
+        <div class="k" role="rowheader">규칙 위반</div><div>수동 최종본 치명 1·주의 4·보통 20건</div><div>치명·주의 0건, 보통 2건(구조상 불가피)</div>
+        <div class="k" role="rowheader">휴일 배분</div><div>1인 휴일근무 0~3회</div><div>1인 휴일근무 1~2회</div>
+        <div class="k" role="rowheader">요청 반영</div><div>단톡방 요청을 사람이 해석·입력</div><div>문구 붙여넣기 자동 해석, 미제출자 표시</div>
+        <div class="k" role="rowheader">사용 환경</div><div>파이썬 서버 실행 필요</div><div>인트라넷 PC에서 HTML 1개, 자동 저장·백업</div>
+      </div>
+
+      <h3 class="sub-title"><span class="part-no">5</span>다음 단계</h3>
+      <ol class="next-list">
+        <li>서버판 10. 24. 보완사항(중간 발령 기간 제외·형평 표시)을 인트라넷판에 반영해 배포본 갱신</li>
+        <li>휴대폰 근무 일정 신청(개인 신청 링크·자동 마감)을 외부망 전용 PC 방식으로 검토</li>
+        <li>2027년 공휴일 반영, 담당자 인계에 맞춰 설치 없는 실행파일 정비</li>
+      </ol>
+      <div class="related">
+        <a href="maintenance-report.html">같은 PC · 개선실적 자동화</a>
+        <a href="journey.html">전체 여정 보기</a>
+      </div>
 
       <nav class="bottom-nav" aria-label="다른 성과 보기">
         <div class="bottom-nav-head">
@@ -60,22 +102,22 @@
         <div class="bottom-nav-list">
           <a href="fire-monitoring.html"><span class="nav-pc">PC1</span> 화재 원격감시</a>
           <a href="network.html"><span class="nav-pc">PC1</span> 광통신망 통합관리(NMS)</a>
-          <a href="solar.html"><span class="nav-pc">PC2</span> 태양광 인버터 모니터링</a>
-          <a href="maintenance-report.html"><span class="nav-pc">PC3</span> 개선실적 자동화</a>
-          <a href="duty-roster.html" aria-current="page"><span class="nav-pc">PC3</span> 전기 당직표 자동 편성</a>
-          <a href="automation.html"><span class="nav-pc">PC4</span> 급탕·난방 자동제어</a>
-          <a href="automation-chatbot.html"><span class="nav-pc">PC4</span> 자동제어 운영 도우미 챗봇</a>
-          <a href="streetlight.html"><span class="nav-pc">PC5</span> 가로등 원격 감시</a>
-          <a href="electrical.html"><span class="nav-pc">PC6</span> 옥내외 전기시설 감시</a>
-          <a href="access.html"><span class="nav-pc">PC6</span> 중앙공급실 경비 감시</a>
-          <a href="torch.html"><span class="nav-pc">PC6</span> 평화의 광장 감시</a>
-          <a href="robot.html"><span class="nav-pc">PC7</span> 로봇 점검 대시보드</a>
-          <a href="inspection-server.html"><span class="nav-pc">PC7</span> 시설물 점검 대시보드</a>
+          <a href="maintenance-report.html"><span class="nav-pc">PC2</span> 개선실적 자동화</a>
+          <a href="duty-roster.html" aria-current="page"><span class="nav-pc">PC2</span> 전기 당직표 자동 편성</a>
+          <a href="solar.html"><span class="nav-pc">PC3</span> 태양광 인버터 모니터링</a>
+          <a href="automation.html"><span class="nav-pc">PC3</span> 급탕·난방 자동제어</a>
+          <a href="automation-chatbot.html"><span class="nav-pc">PC3</span> 자동제어 운영 도우미 챗봇</a>
+          <a href="streetlight.html"><span class="nav-pc">PC4</span> 가로등 원격 감시</a>
+          <a href="electrical.html"><span class="nav-pc">PC5</span> 옥내외 전기시설 감시</a>
+          <a href="access.html"><span class="nav-pc">PC5</span> 중앙공급실 경비 감시</a>
+          <a href="torch.html"><span class="nav-pc">PC5</span> 평화의 광장 감시</a>
+          <a href="robot.html"><span class="nav-pc">PC6</span> 로봇 점검 대시보드</a>
+          <a href="inspection-server.html"><span class="nav-pc">PC6</span> 시설물 점검 대시보드</a>
         </div>
       </nav>
     </article>
   </main>
-  <footer><div class="wrap">2026년 미래시설 TF 성과 전시회</div></footer>
-  <script src="site.js" defer></script>
+  <footer><div class="wrap"><span>2026 미래시설 TF 성과전시회 · 주관 안전경영실 공원시설팀</span></div></footer>
+  <script src="site.js?v=20261201" defer></script>
 </body>
 </html>
